@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bhuvana Madha Pangkey | Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Bhuvana Madha Pangkey — a passionate junior web developer."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- ===== WELCOME SCREEN ===== -->
+    <div id="welcome-screen">
+      <div class="welcome-bg"></div>
+      <div class="welcome-content">
+        <p class="welcome-label">Welcome to</p>
+        <h1 class="welcome-name">Bhuvana Madha Pangkey</h1>
+        <p class="welcome-sub">
+          Junior Web Developer &amp; Creative Enthusiast
+        </p>
+        <button id="enter-btn" onclick="enterPortfolio()">
+          <span>Explore Portfolio</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+      <div class="welcome-particles" id="particles"></div>
+    </div>
+
+    <!-- ===== MAIN PORTFOLIO ===== -->
+    <div id="portfolio" class="hidden">
+      <!-- NAVBAR -->
+      <nav id="navbar" class="glass">
+        <div class="nav-logo">Boemi.</div>
+        <div class="nav-links">
+          <button class="nav-btn active" onclick="switchTab('home', this)">
+            <span class="nav-icon">🏠</span><span class="nav-text">Home</span>
+          </button>
+          <button class="nav-btn" onclick="switchTab('about', this)">
+            <span class="nav-icon">👨‍💻</span><span class="nav-text">About</span>
+          </button>
+          <button class="nav-btn" onclick="switchTab('skills', this)">
+            <span class="nav-icon">⚡</span><span class="nav-text">Skills</span>
+          </button>
+          <button class="nav-btn" onclick="switchTab('projects', this)">
+            <span class="nav-icon">📁</span><span class="nav-text">Projects</span>
+          </button>
+          <button class="nav-btn" onclick="switchTab('contact', this)">
+            <span class="nav-icon">✉️</span><span class="nav-text">Contact</span>
+          </button>
+        </div>
+        <div class="nav-indicator" id="nav-indicator"></div>
+      </nav>
+
+      <!-- TABS WRAPPER -->
+      <main class="tabs-container">
+        <!-- HOME TAB -->
+        <section id="tab-home" class="tab active">
+          <div class="home-content">
+            <div class="home-text">
+              <span class="badge">👋 Halo! Kenalan yuk, gue</span>
+              <h2 class="home-name">Bhuvana<br />Madha Pangkey</h2>
+              <p class="home-desc">
+                <span class="typewriter-text"></span><span class="cursor-blink">|</span>
+              </p>
+              <div class="home-actions">
+                <button
+                  class="btn-primary"
+                  onclick="
+                    switchTab(
+                      'projects',
+                      document.querySelector('.nav-btn:nth-child(4)'),
+                    )
+                  "
+                >
+                  Lihat Project Saya
+                </button>
+                <button
+                  class="btn-outline"
+                  onclick="openModal('contact-modal')"
+                >
+                  Hire Me
+                </button>
+              </div>
+            </div>
+            <div class="home-avatar">
+              <div class="avatar-ring">
+                <div class="avatar-inner">
+                  <img src="WhatsApp Image 2026-03-03 at 05.04.56.jpeg" alt="Bhuvana Madha Pangkey" class="avatar-photo" />
+                </div>
+              </div>
+              <div class="avatar-blob"></div>
+            </div>
+          </div>
+          <div class="scroll-hint">
+            <div class="scroll-dot"></div>
+          </div>
+        </section>
+
+        <!-- ABOUT TAB -->
+        <section id="tab-about" class="tab">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>About Me</h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="about-grid">
+            <div class="about-card glass">
+              <div class="about-icon">🎓</div>
+              <h3>Siapa Gue?</h3>
+              <p>
+                Gue Boemi, pemula yang lagi <em>serius</em> belajar coding.
+                Udah sekitar setahun ini gue ngulik dunia web dan nggak mau berhenti
+                sampai jago beneran! 💪
+              </p>
+            </div>
+            <div class="about-card glass">
+              <div class="about-icon">🚀</div>
+              <h3>Mimpi Gue</h3>
+              <p>
+                Pengen banget jadi full-stack developer suatu hari nanti.
+                Masih banyak yang harus dipelajari, tapi setiap hari gue
+                selalu coba jadi lebih baik dari kemarin! 🔥
+              </p>
+            </div>
+            <div class="about-card glass">
+              <div class="about-icon">✨</div>
+              <h3>Yang Gue Suka</h3>
+              <p>
+                Gue suka banget sama desain UI yang cantik, animasi yang smooth,
+                dan bikin kode yang rapi dan enak dibaca. Buat gue, coding itu seni! 🎨
+              </p>
+            </div>
+          </div>
+          <div class="timeline">
+            <h3 class="timeline-title">Perjalanan Gue 🗺️</h3>
+            <div class="timeline-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-date">2025</span>
+                <h4>Pertama Kali Kenal HTML 😅</h4>
+                <p>
+                  Mulai belajar dari nol — HTML, CSS, JS lewat YouTube dan kursus online.
+                  Awalnya pusing, tapi lama-lama ketagihan!
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-date">2025</span>
+                <h4>Bikin Project Sendiri Pertama Kali 🎉</h4>
+                <p>
+                  Mulai berani bikin halaman web sendiri dan nge-clone tampilan
+                  website keren buat latihan.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <span class="tl-date">2026</span>
+                <h4>Portfolio Perdana Live! 🚀</h4>
+                <p>
+                  Akhirnya punya portfolio sendiri! Ini langkah pertama gue
+                  buat memulai karir di dunia web.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS TAB -->
+        <section id="tab-skills" class="tab">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>Skills</h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-card glass" data-level="85">
+              <div class="skill-icon html-icon">&#60;/&#62;</div>
+              <h3>HTML5</h3>
+              <p>Semantic markup, accessibility, forms &amp; structure.</p>
+              <div class="skill-bar">
+                <div
+                  class="skill-fill"
+                  style="width: 0%"
+                  data-target="85%"
+                ></div>
+              </div>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-card glass" data-level="75">
+              <div class="skill-icon css-icon">🎨</div>
+              <h3>CSS3</h3>
+              <p>Flexbox, Grid, animations &amp; responsive design.</p>
+              <div class="skill-bar">
+                <div
+                  class="skill-fill"
+                  style="width: 0%"
+                  data-target="75%"
+                ></div>
+              </div>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="skill-card glass" data-level="65">
+              <div class="skill-icon js-icon">JS</div>
+              <h3>JavaScript</h3>
+              <p>DOM manipulation, events &amp; basic ES6+ features.</p>
+              <div class="skill-bar">
+                <div
+                  class="skill-fill"
+                  style="width: 0%"
+                  data-target="65%"
+                ></div>
+              </div>
+              <span class="skill-percent">65%</span>
+            </div>
+            <div class="skill-card glass" data-level="70">
+              <div class="skill-icon ui-icon">🖌</div>
+              <h3>UI Design</h3>
+              <p>Color theory, typography &amp; clean layout design.</p>
+              <div class="skill-bar">
+                <div
+                  class="skill-fill"
+                  style="width: 0%"
+                  data-target="70%"
+                ></div>
+              </div>
+              <span class="skill-percent">70%</span>
+            </div>
+            <div class="skill-card glass" data-level="60">
+              <div class="skill-icon git-icon">⎇</div>
+              <h3>Git & GitHub</h3>
+              <p>Version control, commits &amp; basic collaboration.</p>
+              <div class="skill-bar">
+                <div
+                  class="skill-fill"
+                  style="width: 0%"
+                  data-target="60%"
+                ></div>
+              </div>
+              <span class="skill-percent">60%</span>
+            </div>
+            <div class="skill-card glass" data-level="55">
+              <div class="skill-icon rwd-icon">📱</div>
+              <h3>Responsive Web</h3>
+              <p>Mobile-first design with media queries.</p>
+              <div class="skill-bar">
+                <div
+                  class="skill-fill"
+                  style="width: 0%"
+                  data-target="55%"
+                ></div>
+              </div>
+              <span class="skill-percent">55%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS TAB -->
+        <section id="tab-projects" class="tab">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>Projects</h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="no-project-container">
+            <div class="no-project-box glass">
+              <div class="no-project-icon">🚧</div>
+              <h3>Belum Ada Project</h3>
+              <p>Project akan segera hadir. Pantau terus!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT TAB -->
+        <section id="tab-contact" class="tab">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Contact</h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info">
+              <h3>Mari Bekerja Sama</h3>
+              <p>
+                Saya selalu terbuka untuk peluang baru, kolaborasi, atau sekadar
+                ngobrol tentang web development. Jangan ragu untuk menghubungi!
+              </p>
+              <div class="contact-links">
+                <a href="mailto:boemi.pangkey09@gmail.com" class="contact-item">
+                  <div class="contact-icon">✉️</div>
+                  <div><strong>Email</strong><br />boemi.pangkey09@gmail.com</div>
+                </a>
+                <a href="tel:08990117201" class="contact-item">
+                  <div class="contact-icon">�</div>
+                  <div><strong>Telepon / WhatsApp</strong><br />08990117201</div>
+                </a>
+                <a href="https://github.com/boemi-pangkey09" target="_blank" class="contact-item">
+                  <div class="contact-icon">🐙</div>
+                  <div><strong>GitHub</strong><br />github.com/boemi-pangkey09</div>
+                </a>
+              </div>
+            </div>
+            <form class="contact-form glass" onsubmit="submitForm(event)">
+              <h3>Kirim Pesan</h3>
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="form-name"
+                  placeholder="Nama Kamu"
+                  required
+                />
+                <label for="form-name">Nama Kamu</label>
+              </div>
+              <div class="form-group">
+                <input
+                  type="email"
+                  id="form-email"
+                  placeholder="Email Kamu"
+                  required
+                />
+                <label for="form-email">Email Kamu</label>
+              </div>
+              <div class="form-group">
+                <textarea
+                  id="form-message"
+                  placeholder="Pesanmu"
+                  rows="4"
+                  required
+                ></textarea>
+                <label for="form-message">Pesanmu</label>
+              </div>
+              <button type="submit" class="btn-primary full-width">
+                Kirim Pesan 🚀
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer>
+        <p>
+          Designed &amp; Built by <strong>Bhuvana Madha Pangkey</strong> &copy;
+          2026
+        </p>
+      </footer>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Hire Me Modal -->
+    <div
+      id="contact-modal"
+      class="modal-overlay"
+      onclick="closeModalOverlay(event, 'contact-modal')"
+    >
+      <div class="modal glass">
+        <button class="modal-close" onclick="closeModal('contact-modal')">
+          ✕
+        </button>
+        <h2>💼 Hire Me</h2>
+        <p>
+          Looking for a dedicated junior developer? I'm available for freelance
+          projects and internship opportunities!
+        </p>
+        <ul class="hire-list">
+          <li>✅ Static Websites & Landing Pages</li>
+          <li>✅ UI Implementation from Design</li>
+          <li>✅ Bug Fixing & Code Reviews</li>
+          <li>✅ Responsive Web Design</li>
+        </ul>
+        <a
+          href="mailto:boemi.pangkey09@gmail.com"
+          class="btn-primary"
+          style="display: inline-block; margin-top: 1rem"
+          >Hubungi via Email</a
+        >
+      </div>
+    </div>
+
+    <!-- Project Modals -->
+    <div
+      id="project-modal-1"
+      class="modal-overlay"
+      onclick="closeModalOverlay(event, 'project-modal-1')"
+    >
+      <div class="modal glass">
+        <button class="modal-close" onclick="closeModal('project-modal-1')">
+          ✕
+        </button>
+        <div class="modal-thumb p1"><span>🧮</span></div>
+        <h2>Calculator App</h2>
+        <p>
+          A fully functional calculator with a clean, minimal design. Handles
+          basic arithmetic operations, keyboard input support, and smooth button
+          animations.
+        </p>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span
+          ><span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="project-modal-2"
+      class="modal-overlay"
+      onclick="closeModalOverlay(event, 'project-modal-2')"
+    >
+      <div class="modal glass">
+        <button class="modal-close" onclick="closeModal('project-modal-2')">
+          ✕
+        </button>
+        <div class="modal-thumb p2"><span>📝</span></div>
+        <h2>Todo List App</h2>
+        <p>
+          A feature-rich to-do app with persistent local storage, category
+          filtering, priority tags, and satisfying completion animations.
+        </p>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span
+          ><span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="project-modal-3"
+      class="modal-overlay"
+      onclick="closeModalOverlay(event, 'project-modal-3')"
+    >
+      <div class="modal glass">
+        <button class="modal-close" onclick="closeModal('project-modal-3')">
+          ✕
+        </button>
+        <div class="modal-thumb p3"><span>🌤</span></div>
+        <h2>Weather Widget</h2>
+        <p>
+          An elegant weather display card powered by a public weather API. Shows
+          temperature, humidity, and a 3-day forecast with animated icons.
+        </p>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span
+          ><span class="tag">JavaScript</span><span class="tag">REST API</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="project-modal-4"
+      class="modal-overlay"
+      onclick="closeModalOverlay(event, 'project-modal-4')"
+    >
+      <div class="modal glass">
+        <button class="modal-close" onclick="closeModal('project-modal-4')">
+          ✕
+        </button>
+        <div class="modal-thumb p4"><span>🖼</span></div>
+        <h2>Landing Page Clone</h2>
+        <p>
+          A meticulous recreation of a modern SaaS product landing page to
+          sharpen layout skills using Flexbox and CSS Grid, with full
+          responsiveness.
+        </p>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">✅ Message sent successfully!</div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
